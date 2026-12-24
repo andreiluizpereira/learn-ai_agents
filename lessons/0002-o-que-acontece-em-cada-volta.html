@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2: O que acontece em cada volta do agente?</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+
+<nav class="nav" aria-label="Curso">
+  <span>Aula 2</span>
+  <a target="_blank" rel="noopener" href="0001-quem-decide-o-proximo-passo.html">Aula 1</a>
+  <a target="_blank" rel="noopener" href="../reference/niveis-de-autonomia.html">Referência: níveis de autonomia</a>
+  <a target="_blank" rel="noopener" href="../reference/glossario.html">Glossário</a>
+</nav>
+
+<h1>O que acontece em cada volta do agente?</h1>
+<p class="lede">Ao terminar, você vai ler o histórico de um agente e apontar quem fez o quê, e o que levou à próxima decisão.</p>
+
+<h2>Aquecimento: divida a sua dor</h2>
+<p>Dois QAs, três produtos, bugs e features para testar. Essa dor é grande demais para um degrau só, mas cada parte dela cabe em um. Escolha o mais baixo que resolve.</p>
+
+<div class="quiz-group">
+  <div class="quiz" data-answer="chamada">
+    <p class="q">Dizer se dois relatos de bug descrevem o mesmo problema.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="“Tela congela” e “o sistema trava” não têm palavras em comum.">Regra</button>
+      <button data-value="chamada">Chamada</button>
+      <button data-value="workflow" data-hint="Os dois textos já estão na mão. Quantas etapas faltam?">Workflow</button>
+      <button data-value="agente" data-hint="Não há nada para investigar, só dois textos para comparar.">Agente</button>
+    </div>
+    <p class="why" hidden>É entender linguagem, em um passo só.</p>
+  </div>
+
+  <div class="quiz" data-answer="agente">
+    <p class="q">Explorar uma tela nova sem roteiro, seguindo o que parecer estranho.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="Uma regra só verifica o que alguém já pensou em verificar.">Regra</button>
+      <button data-value="chamada" data-hint="É preciso clicar, observar e clicar de novo.">Chamada</button>
+      <button data-value="workflow" data-hint="Você consegue desenhar o caminho antes de ver a tela?">Workflow</button>
+      <button data-value="agente">Agente</button>
+    </div>
+    <p class="why" hidden>Cada descoberta muda o que vale testar depois. Aqui o seu raciocínio sobre agente se aplica em cheio.</p>
+  </div>
+
+  <div class="quiz" data-answer="regra">
+    <p class="q">Rodar toda noite os casos de regressão já automatizados.</p>
+    <div class="options">
+      <button data-value="regra">Regra</button>
+      <button data-value="chamada" data-hint="O que haveria para interpretar em um teste já escrito?">Chamada</button>
+      <button data-value="workflow" data-hint="Há etapas, mas alguma delas precisa de IA?">Workflow</button>
+      <button data-value="agente" data-hint="Regressão precisa rodar igual toda noite. Autonomia atrapalharia.">Agente</button>
+    </div>
+    <p class="why" hidden>É só código e agendamento. Rodar sempre igual é justamente o que dá valor à regressão.</p>
+  </div>
+
+  <div class="quiz" data-answer="workflow">
+    <p class="q">Para cada história aprovada: gerar casos de teste, conferir se cobrem os critérios de aceite e cadastrar.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="Gerar casos a partir de texto livre exige entender o texto.">Regra</button>
+      <button data-value="chamada" data-hint="São três etapas, e a segunda confere a primeira.">Chamada</button>
+      <button data-value="workflow">Workflow</button>
+      <button data-value="agente" data-hint="A ordem muda de uma história para outra?">Agente</button>
+    </div>
+    <p class="why" hidden>Três etapas, sempre na mesma ordem. O modelo gera e confere, e o código conduz.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+<p>O agente fica com a parte que é <strong>investigação</strong>. Vamos abrir uma delas: um teste falhou de madrugada. Por quê?</p>
+
+<h2>A analogia: o especialista ao telefone</h2>
+<p>Imagine um especialista excelente, mas do outro lado de uma ligação. Ele não vê a sua tela e não toca no teclado.</p>
+<p>Você é o operador. Lê para ele tudo o que está no caderno, e ele diz: “abra o log”. Você abre, anota o que apareceu e <strong>lê o caderno inteiro de novo</strong>. Ele dá a próxima instrução.</p>
+<aside class="side"><strong>Onde a analogia falha:</strong> um operador humano estranharia a ordem “apague todos os bugs”. O código só estranha se você programar essa verificação.</aside>
+<ul>
+  <li>O <span class="by-model">especialista</span> é o modelo: escolhe, mas não executa.</li>
+  <li>O <span class="by-code">operador</span> é o código: executa, anota e impõe limites.</li>
+  <li>O caderno é o <strong>histórico</strong>: tudo o que o modelo sabe sobre o caso.</li>
+</ul>
+<p>A documentação da Anthropic diz isso sem analogia: <a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">o modelo nunca executa nada sozinho</a>. Ele emite um pedido, o código roda a operação e o resultado volta para a conversa.</p>
+
+<h2>Acompanhe a investigação</h2>
+<p>Avance devagar. Antes de cada clique que leve ao <span class="by-model">modelo</span>, leia o histórico e aposte no próximo pedido dele. Depois rode o segundo cenário e procure o ponto em que os dois se separam. O roteiro é fixo, sem modelo real.</p>
+
+<div class="ctx wide">
+<script type="application/json">
+{
+  "start":[
+    {"kind":"Instruções","text":"Você investiga testes que falharam. Não altere testes nem bugs sem aprovação."},
+    {"kind":"Ferramentas disponíveis","text":"rodar_teste, ler_log, ver_mudancas, buscar_bugs","code":true},
+    {"kind":"Tarefa","text":"O teste “aplicar cupom” falhou nesta madrugada. Por quê?"}
+  ],
+  "scenarios":[
+    {
+      "label":"1. Falha sempre",
+      "lesson":"Quatro voltas. O modelo só perguntou sobre mudanças na tela porque leu no log que o botão não foi encontrado. Repare no total de itens lidos: a cada volta ele relê tudo, por isso voltas a mais pesam no custo.",
+      "events":[
+        {"by":"model","kind":"Pedido","why":"Primeiro: é falha constante ou intermitente?","text":"rodar_teste(nome=\"aplicar cupom\", vezes=3)","code":true},
+        {"by":"code","kind":"Resultado","text":"Falhou 3 de 3"},
+        {"by":"model","kind":"Pedido","why":"É constante. Em que ponto ele para?","text":"ler_log(teste=\"aplicar cupom\")","code":true},
+        {"by":"code","kind":"Resultado","text":"Botão “Aplicar” não encontrado"},
+        {"by":"model","kind":"Pedido","why":"O botão sumiu ou mudou?","text":"ver_mudancas(tela=\"cupom\", desde=\"ontem\")","code":true},
+        {"by":"code","kind":"Resultado","text":"Botão “Aplicar” renomeado para “Usar cupom”"},
+        {"by":"model","kind":"Resposta final","text":"O botão foi renomeado e o teste ainda procura o nome antigo. Confirme se a mudança era esperada: se sim, atualize o teste; se não, abra um bug."}
+      ]
+    },
+    {
+      "label":"2. Falha às vezes",
+      "lesson":"Os dois cenários começam iguais e se separam depois do primeiro resultado diferente. Ninguém escreveu um if para isso: o modelo leu outro histórico e fez outro pedido.",
+      "events":[
+        {"by":"model","kind":"Pedido","why":"Primeiro: é falha constante ou intermitente?","text":"rodar_teste(nome=\"aplicar cupom\", vezes=3)","code":true},
+        {"by":"code","kind":"Resultado","text":"Falhou 1 de 3"},
+        {"by":"model","kind":"Pedido","why":"É intermitente. O que houve na vez que falhou?","text":"ler_log(teste=\"aplicar cupom\", so_falhas=true)","code":true},
+        {"by":"code","kind":"Resultado","text":"Serviço de frete demorou 31 s para responder"},
+        {"by":"model","kind":"Pedido","why":"Parece lentidão externa. Alguém já relatou?","text":"buscar_bugs(texto=\"lentidão no frete\")","code":true},
+        {"by":"code","kind":"Resultado","text":"BUG-1187, aberto: lentidão no serviço de frete"},
+        {"by":"model","kind":"Resposta final","text":"Falha intermitente, provavelmente ligada ao BUG-1187. Sugiro associar esta falha a ele em vez de abrir outro."}
+      ]
+    }
+  ]
+}
+</script>
+</div>
+<aside class="side"><strong>Sendo honesto com o exemplo:</strong> se todas as falhas da sua equipe coubessem nesses dois desenhos, um workflow bastaria. O agente se justifica quando as causas possíveis são muitas e abertas.</aside>
+<p>O texto em itálico é o raciocínio do modelo antes do pedido. Intercalar raciocínio, ação e observação é a ideia do <a target="_blank" rel="noopener" href="https://arxiv.org/html/2210.03629v3">ReAct</a>, artigo de 2022 que ajudou a consolidar esse ciclo.</p>
+
+<h2>O “uso” de ferramenta é só um texto</h2>
+<p>Quando se diz que o agente “usou uma ferramenta”, aconteceram duas coisas separadas:</p>
+<div class="figures wide">
+  <figure>
+<pre><code><span class="by-model">{
+  "ferramenta": "rodar_teste",
+  "argumentos": {
+    "nome": "aplicar cupom",
+    "vezes": 3
+  }
+}</span></code></pre>
+    <figcaption><strong>1. O modelo escreve o pedido.</strong> Nada rodou ainda.</figcaption>
+  </figure>
+  <figure>
+<pre><code><span class="by-code">if pedido.ferramenta not in PERMITIDAS:</span>
+    resultado = "Não permitido"
+<span class="by-code">elif precisa_aprovacao(pedido):</span>
+    resultado = pedir_aprovacao(pedido)
+<span class="by-code">else:</span>
+    resultado = executar(pedido)
+historico.append(resultado)</code></pre>
+    <figcaption><strong>2. O código decide se executa.</strong> É aqui que moram as permissões.</figcaption>
+  </figure>
+</div>
+<p>Você tinha razão: o agente pode usar código determinístico para o teste em si. <code>rodar_teste</code> pode chamar a mesma automação que você já tem. O modelo escolhe <em>qual</em> teste rodar, e o teste roda sempre igual.</p>
+
+<h3>Os nomes em cada tecnologia</h3>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Ideia</th><th>ReAct (artigo)</th><th>API da Anthropic</th><th>API da OpenAI</th><th>LangGraph</th></tr></thead>
+  <tbody>
+    <tr><th class="by-model">Pedido</th><td><em>Act</em></td><td><code>tool_use</code></td><td><code>function_call</code></td><td><code>tool_calls</code></td></tr>
+    <tr><th class="by-code">Resultado</th><td><em>Obs</em></td><td><code>tool_result</code></td><td><code>function_call_output</code></td><td><code>ToolMessage</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Fontes na <a target="_blank" rel="noopener" href="../reference/niveis-de-autonomia.html#ciclo">referência</a>.</p>
+
+<h2>Isso já existe para QA</h2>
+<p>O Playwright, usado em testes web, traz <a target="_blank" rel="noopener" href="https://playwright.dev/docs/test-agents">três agentes prontos</a>: o <em>planner</em> explora a aplicação e escreve o plano, o <em>generator</em> transforma o plano em testes, e o <em>healer</em> conserta testes que falham.</p>
+<p>O <em>healer</em> é o ciclo desta aula: refaz os passos, inspeciona a tela, sugere um ajuste e roda de novo, até passar ou até um limite interromper.</p>
+<aside class="side"><strong>Para produtos desktop</strong>, o ciclo é o mesmo, mas as ferramentas são outras. Veja as opções para Windows Forms e WPF na <a target="_blank" rel="noopener" href="../reference/agente-de-teste-desktop.html">referência</a>.</aside>
+<p><strong>Cuidado de QA:</strong> repare no critério de parada, “até passar”. Se o botão mudou de nome por engano, consertar o teste esconde um bug. A documentação prevê pular o teste quando o agente acredita que a funcionalidade quebrou, mas isso é um julgamento do modelo. Revise o que ele consertou e também o que ele pulou.</p>
+
+<h2>Quem faz o quê?</h2>
+<p>Responda pensando na ligação: especialista ou operador?</p>
+<div class="quiz-group">
+  <div class="quiz" data-answer="modelo">
+    <p class="q">Preencher <code>vezes=3</code> no pedido.</p>
+    <div class="options">
+      <button data-value="codigo" data-hint="Os argumentos fazem parte do pedido. Quem escreve o pedido?">Código</button>
+      <button data-value="modelo">Modelo</button>
+    </div>
+    <p class="why" hidden>Ele escolhe a ferramenta e também os argumentos. Por isso o código deve validar os dois.</p>
+  </div>
+  <div class="quiz" data-answer="codigo">
+    <p class="q">Abrir o navegador e clicar no botão do teste.</p>
+    <div class="options">
+      <button data-value="codigo">Código</button>
+      <button data-value="modelo" data-hint="O especialista não alcança o teclado.">Modelo</button>
+    </div>
+    <p class="why" hidden>O modelo só pediu. Quem toca no sistema é o código.</p>
+  </div>
+  <div class="quiz" data-answer="codigo">
+    <p class="q">Interromper a investigação depois de 10 voltas.</p>
+    <div class="options">
+      <button data-value="codigo">Código</button>
+      <button data-value="modelo" data-hint="Lembre do caso 3 da aula 1: quem parou o agente que insistia?">Modelo</button>
+    </div>
+    <p class="why" hidden>O limite precisa estar fora do alcance de quem está sendo limitado.</p>
+  </div>
+  <div class="quiz" data-answer="modelo">
+    <p class="q">Concluir que já há informação suficiente para responder.</p>
+    <div class="options">
+      <button data-value="codigo" data-hint="O código sabe contar voltas, mas não sabe se a causa foi encontrada.">Código</button>
+      <button data-value="modelo">Modelo</button>
+    </div>
+    <p class="why" hidden>Quando ele responde sem pedir ferramenta, o ciclo termina. E ele pode concluir cedo demais.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Sem olhar para cima</h2>
+<div class="quiz-group">
+  <div class="quiz stacked" data-answer="b">
+    <p class="q">O teste passou, mas na volta seguinte o agente age como se não soubesse. O que investigar primeiro?</p>
+    <div class="options">
+      <button data-value="a" data-hint="O modelo não é treinado durante a execução. De onde vem o que ele sabe do caso?">O modelo não foi treinado novamente</button>
+      <button data-value="b">O resultado não entrou no histórico</button>
+      <button data-value="c" data-hint="O teste rodou e passou, então o produto estava lá.">O produto não foi compilado direito</button>
+    </div>
+    <p class="why" hidden>O modelo só sabe do caso o que está no histórico. O que não foi anotado, para ele, não aconteceu.</p>
+  </div>
+  <div class="quiz stacked" data-answer="c">
+    <p class="q">Por que as últimas voltas costumam pesar mais que as primeiras?</p>
+    <div class="options">
+      <button data-value="a" data-hint="As ferramentas podem ser as mesmas do começo ao fim.">O código abre um navegador maior</button>
+      <button data-value="b" data-hint="O modelo é o mesmo em todas as voltas, a menos que você programe a troca.">O modelo troca de versão sozinho</button>
+      <button data-value="c">O modelo relê um histórico maior</button>
+    </div>
+    <p class="why" hidden>No simulador, ele leu 3 itens na primeira volta e 9 na última.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Leve para o seu time</h2>
+<div class="ask">
+  <p>Pense em um teste que falhou de verdade em um dos três produtos e me mande no chat:</p>
+  <ol>
+    <li>Três ferramentas que o agente precisaria para investigar.</li>
+    <li>Qual delas só pode rodar com a sua aprovação, e por quê.</li>
+    <li>Como você saberia que a conclusão dele está certa.</li>
+  </ol>
+  <p>O item 3 é o mais difícil e o mais importante. Se travar nele, mande assim mesmo. E pergunte o que não ficou claro: sou seu professor neste curso.</p>
+</div>
+
+<h2>Leitura recomendada</h2>
+<p><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">How tool use works</a>, da Anthropic (em inglês). Leia “The tool-use contract” e “The agentic loop”. O vocabulário é de um fornecedor, mas o ciclo é o mesmo que você viu aqui.</p>
+<p><strong>A seguir:</strong> <a target="_blank" rel="noopener" href="0003-o-agente-disse-que-passou.html">Aula 3: O agente disse que passou. E a prova?</a> O RAG vem na aula 4, porque antes é preciso saber conferir o que o agente conclui.</p>
+
+</article>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/context-stepper.js"></script>
+</body>
+</html>

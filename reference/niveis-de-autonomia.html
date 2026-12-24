@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referência: níveis de autonomia</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+<nav class="nav" aria-label="Curso">
+  <span>Referência</span>
+  <a target="_blank" rel="noopener" href="../lessons/0001-quem-decide-o-proximo-passo.html">Aula 1: Quem decide o próximo passo?</a>
+  <a target="_blank" rel="noopener" href="../lessons/0002-o-que-acontece-em-cada-volta.html">Aula 2: O que acontece em cada volta?</a>
+  <a target="_blank" rel="noopener" href="glossario.html">Glossário</a>
+</nav>
+
+<h1>Níveis de autonomia</h1>
+<p class="lede">Use o degrau mais baixo que resolve com confiabilidade.</p>
+
+<h2>Como escolher</h2>
+<ol>
+  <li>Dá para escrever um <code>if</code>? Use uma <strong>regra</strong>.</li>
+  <li>Falta só entender linguagem, em um passo? Use uma <strong>chamada</strong> ao modelo.</li>
+  <li>Consigo desenhar o fluxograma antes de ver o caso? Use um <strong>workflow</strong>.</li>
+  <li>O próximo passo depende do que o anterior revelar? Use um <strong>agente</strong>, com limites.</li>
+</ol>
+
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Degrau</th><th>Quem conduz</th><th>Exemplo de dor</th><th>Ponto forte</th><th>Cuidado</th></tr></thead>
+  <tbody>
+    <tr><th class="by-code">Regra</th><td>Código</td><td>Bloquear despesa acima do teto</td><td>Barata, exata, auditável</td><td>Não lida com linguagem livre</td></tr>
+    <tr><th class="by-code">Chamada</th><td>Código</td><td>Classificar avaliações de clientes</td><td>Simples de testar</td><td>Não consulta seus sistemas</td></tr>
+    <tr><th class="by-code">Workflow</th><td>Código</td><td>Revisar contratos; RAG sobre política interna</td><td>Previsível e consistente</td><td>Trava quando o caso foge do previsto</td></tr>
+    <tr><th class="by-model">Agente</th><td>Modelo</td><td>Investigar divergência de pagamento</td><td>Adapta-se ao que encontra</td><td>Custo maior e erros que se acumulam</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Base: <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic</a> e <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns">Azure Architecture Center</a>. O guia do Azure usa três níveis (chamada direta, agente único com ferramentas e múltiplos agentes). A escada deste curso acrescenta a regra e separa o workflow.</p>
+
+<h2 id="mistura">Quando a solução mistura degraus</h2>
+<p>O nome vem de <strong>quem conduz o nível de fora</strong>, não do maior degrau usado. É uma convenção prática deste curso, não uma norma do mercado.</p>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Montagem</th><th>Quem conduz por fora</th><th>Como chamar</th></tr></thead>
+  <tbody>
+    <tr><td>O código segue etapas fixas, e uma delas é um agente</td><td class="by-code">Código</td><td>Workflow com um agente dentro</td></tr>
+    <tr><td>O modelo decide, e uma das ferramentas é um workflow</td><td class="by-model">Modelo</td><td>Agente que usa um workflow</td></tr>
+    <tr><td>Partes que rodam separadas, sem ninguém coordenando</td><td>Ninguém</td><td>Várias soluções, cada uma com seu nome</td></tr>
+  </tbody>
+</table>
+</div>
+<p>O maior degrau ainda importa para o <strong>risco</strong>: onde houver um agente, aplique a lista abaixo, mesmo que o conjunto seja um workflow.</p>
+
+<h2>Antes de usar um agente</h2>
+<ul>
+  <li>Existe um limite de passos no código?</li>
+  <li>Ações com efeito (estorno, envio, exclusão) são <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/">validadas e autorizadas</a> antes de executar?</li>
+  <li>Há um caminho para uma pessoa quando ele não resolve?</li>
+  <li>Você consegue medir se ele acertou?</li>
+</ul>
+
+<h2 id="equivalencias">Equivalências entre frameworks</h2>
+<p>Conferidas na documentação em 23/12/2026, com nomes da API Python. “Equivalente” significa mesmo papel, não comportamento idêntico.</p>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Conceito</th><th>LangGraph</th><th>OpenAI Agents SDK</th><th>Microsoft Agent Framework</th><th>CrewAI</th></tr></thead>
+  <tbody>
+    <tr>
+      <th>Workflow</th>
+      <td><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/workflows-agents"><code>StateGraph</code></a> com <code>add_edge</code> e <code>add_conditional_edges</code></td>
+      <td><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/multi_agent/">Orquestração via código</a></td>
+      <td><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/"><code>WorkflowBuilder</code></a></td>
+      <td><a target="_blank" rel="noopener" href="https://docs.crewai.com/en/concepts/flows"><code>Flow</code></a> com <code>@start</code> e <code>@listen</code></td>
+    </tr>
+    <tr>
+      <th>Agente</th>
+      <td><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Ciclo</a> entre nó do modelo e nó de ferramentas</td>
+      <td><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/running_agents/"><code>Agent</code> + <code>Runner</code></a></td>
+      <td><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/overview/"><code>Agent</code></a></td>
+      <td><a target="_blank" rel="noopener" href="https://docs.crewai.com/en/concepts/agents"><code>Agent</code></a></td>
+    </tr>
+    <tr>
+      <th>Ferramenta</th>
+      <td><code>@tool</code> + <code>bind_tools</code></td>
+      <td><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/agents/"><code>@tool</code></a> + <code>tools=[…]</code></td>
+      <td><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/">Function tools</a></td>
+      <td><code>tools=[…]</code></td>
+    </tr>
+    <tr>
+      <th>Limite</th>
+      <td><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT"><code>recursion_limit</code></a>: passos do grafo</td>
+      <td><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/running_agents/"><code>max_turns</code></a>: voltas do ciclo</td>
+      <td><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/agents/looping"><code>max_iterations</code></a>: reexecuções do agente inteiro (experimental)</td>
+      <td><a target="_blank" rel="noopener" href="https://docs.crewai.com/en/concepts/agents"><code>max_iter</code></a>: iterações, padrão 20</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Atenção ao limite:</strong> cada framework conta uma coisa diferente. Um “5” em um não equivale a “5” em outro.</p>
+<p>No LangGraph, workflow e agente são ambos grafos. O que muda é quem determina a aresta: uma condição sua ou o pedido de ferramenta feito pelo modelo.</p>
+<p><strong>O nome da classe não prova nada:</strong> vários objetos <code>Agent</code> chamados pelo seu código em ordem fixa formam um workflow. A documentação da OpenAI chama isso de <a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/multi_agent/">orquestração via código</a>.</p>
+
+<h2 id="ciclo">O ciclo do agente</h2>
+<ol>
+  <li><span class="by-code">O código</span> monta o histórico: instruções, ferramentas disponíveis e tarefa.</li>
+  <li><span class="by-model">O modelo</span> lê o histórico inteiro e escreve um pedido de ferramenta ou a resposta final.</li>
+  <li><span class="by-code">O código</span> valida o pedido, executa e anota o resultado no histórico.</li>
+  <li>Volta ao passo 2, até a resposta final ou o limite.</li>
+</ol>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Conceito</th><th>ReAct (artigo)</th><th>API da Anthropic</th><th>API da OpenAI</th><th>LangGraph</th></tr></thead>
+  <tbody>
+    <tr>
+      <th>Pedido</th>
+      <td><a target="_blank" rel="noopener" href="https://arxiv.org/html/2210.03629v3"><em>Act</em></a></td>
+      <td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"><code>tool_use</code></a></td>
+      <td><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/function-calling"><code>function_call</code></a></td>
+      <td><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/workflows-agents"><code>tool_calls</code></a></td>
+    </tr>
+    <tr><th>Resultado</th><td><em>Obs</em></td><td><code>tool_result</code></td><td><code>function_call_output</code></td><td><code>ToolMessage</code></td></tr>
+  </tbody>
+</table>
+</div>
+</article>
+</body>
+</html>

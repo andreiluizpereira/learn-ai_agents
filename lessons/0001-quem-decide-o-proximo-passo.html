@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 1: Quem decide o próximo passo?</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+
+<nav class="nav" aria-label="Curso">
+  <span>Aula 1</span>
+  <a target="_blank" rel="noopener" href="../reference/niveis-de-autonomia.html">Referência: níveis de autonomia</a>
+  <a target="_blank" rel="noopener" href="../reference/glossario.html">Glossário</a>
+</nav>
+
+<h1>Quem decide o próximo passo?</h1>
+<p class="lede">Ao terminar, você vai olhar para um problema da empresa e dizer de quanta autonomia ele precisa. Muitas vezes a resposta é: nenhuma.</p>
+
+<h2>A dor: o atendimento não dá conta</h2>
+<aside class="side">Os números são da <a target="_blank" rel="noopener" href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">própria Klarna</a>, em um anúncio sobre o primeiro mês de uso. Leia como indício do potencial, não como prova independente.</aside>
+<p>“Fui cobrado duas vezes.” Alguém precisa ler a mensagem, abrir o sistema de pagamentos, conferir a política e responder. Multiplique por milhares de tickets.</p>
+<p>Em 2024, a Klarna anunciou que seu assistente de IA assumiu dois terços dos chats de atendimento. O tempo de resolução teria caído de 11 para menos de 2 minutos.</p>
+<p>A reação comum é “precisamos de um agente”. Antes disso, vale perguntar: <strong>quem deve decidir cada passo, o seu código ou o modelo?</strong></p>
+
+<h2>A analogia: trem ou táxi</h2>
+<p>O <span class="by-code">trem</span> segue trilhos colocados antes da viagem. É previsível e barato por passageiro, mas trava quando há uma árvore no caminho.</p>
+<p>O <span class="by-model">taxista</span> recebe só o destino. Ele escolhe a rota a cada esquina e contorna a árvore. Em troca, custa mais, e a rota muda de uma viagem para outra.</p>
+<aside class="side"><strong>Onde a analogia falha:</strong> o taxista conhece a cidade. O modelo só conhece o que as ferramentas mostram, e pode errar o caminho com total confiança.</aside>
+<p>Em sistemas com IA, o trem se chama <strong>workflow</strong> e o táxi se chama <strong>agente</strong>. A Anthropic <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">separa os dois assim</a>: no workflow, modelos e ferramentas seguem caminhos definidos em código. No agente, o modelo dirige o próprio processo e escolhe as ferramentas.</p>
+
+<div class="figures wide">
+  <figure>
+    <svg viewBox="0 0 440 250" role="img" aria-label="Workflow: classificar, buscar, aplicar regra e responder, em ordem fixa. Se a regra falha, o caso vai para uma pessoa.">
+      <defs>
+        <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c5a99"/></marker>
+      </defs>
+      <rect class="box" x="4" y="60" width="88" height="50" rx="4"/><text x="48" y="90">Classificar</text>
+      <rect class="box" x="120" y="60" width="88" height="50" rx="4"/><text x="164" y="90">Buscar</text>
+      <rect class="box" x="236" y="60" width="88" height="50" rx="4"/><text x="280" y="90">Regra</text>
+      <rect class="box" x="348" y="60" width="88" height="50" rx="4"/><text x="392" y="90">Responder</text>
+      <rect class="box" x="236" y="180" width="88" height="50" rx="4"/><text x="280" y="210">Pessoa</text>
+      <path class="c-line" d="M92 85H118" marker-end="url(#ac)"/>
+      <path class="c-line" d="M208 85H234" marker-end="url(#ac)"/>
+      <path class="c-line" d="M324 85H346" marker-end="url(#ac)"/>
+      <path class="c-line" d="M280 110V178" marker-end="url(#ac)"/>
+      <text class="c-text" x="164" y="34">o código escolhe cada seta</text>
+      <text x="364" y="150">fora do previsto</text>
+    </svg>
+    <figcaption><strong>Workflow.</strong> O modelo pode trabalhar dentro das caixas, mas não escolhe as setas.</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 440 250" role="img" aria-label="Agente: o modelo escolhe uma ferramenta, recebe o resultado e decide de novo, até responder. Um limite de passos no código pode interromper o ciclo.">
+      <defs>
+        <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ad4310"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#54636a"/></marker>
+        <marker id="ac2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c5a99"/></marker>
+      </defs>
+      <circle class="box" cx="100" cy="85" r="44"/><text x="100" y="90">Modelo</text>
+      <rect class="box" x="308" y="60" width="116" height="50" rx="4"/><text x="366" y="90">Ferramentas</text>
+      <path class="m-line" d="M136 58C190 28 250 28 316 57" marker-end="url(#am)"/>
+      <path class="r-line" d="M316 113C250 142 190 142 139 114" marker-end="url(#ar)"/>
+      <text class="m-text" x="226" y="24">escolhe a ação</text>
+      <text x="226" y="108">vê o resultado</text>
+      <rect class="box" x="52" y="190" width="96" height="46" rx="4"/><text x="100" y="218">Responder</text>
+      <path class="m-line" d="M100 129V187" marker-end="url(#am)"/>
+      <rect class="box" x="308" y="190" width="116" height="46" rx="4"/><text x="366" y="218">Pessoa</text>
+      <path class="c-line" d="M366 110V187" marker-end="url(#ac2)"/>
+      <text class="c-text" x="296" y="166">limite de passos</text>
+    </svg>
+    <figcaption><strong>Agente.</strong> O modelo escolhe, observa e escolhe de novo. O código ainda impõe o limite.</figcaption>
+  </figure>
+</div>
+<p>Guarde as cores, porque elas valem para o curso todo: <span class="by-code">azul contínuo, o código escolhe</span>; <span class="by-model">laranja tracejado, o modelo escolhe</span>.</p>
+
+<h2>Veja os dois no mesmo ticket</h2>
+<p>Antes de cada caso, faça uma aposta: qual dos dois resolve, e qual gasta mais? Depois avance passo a passo. A simulação tem roteiro fixo, não há um modelo real rodando aqui.</p>
+
+<div class="trace wide">
+<script type="application/json">
+{"cases":[
+  {
+    "label":"1. Caso comum",
+    "ticket":"Fui cobrado duas vezes no pedido 4821!",
+    "lesson":"Os dois resolveram. O agente gastou o dobro de chamadas ao modelo para chegar ao mesmo lugar. Quando o caminho é conhecido, a autonomia só acrescenta custo.",
+    "lanes":[
+      {"name":"Workflow","result":"Resolvido, aguardando aprovação do estorno.","steps":[
+        {"by":"code","llm":true,"title":"Classificar a mensagem","out":"Categoria: cobrança duplicada"},
+        {"by":"code","title":"Buscar pagamentos do pedido","out":"2 pagamentos de R$ 189,90"},
+        {"by":"code","title":"Regra: há dois pagamentos iguais?","out":"Sim. Estorno enviado para aprovação"},
+        {"by":"code","llm":true,"title":"Redigir a resposta","out":"“Confirmamos a duplicidade…”"}
+      ]},
+      {"name":"Agente","result":"Resolvido, aguardando aprovação do estorno.","steps":[
+        {"by":"model","llm":true,"title":"Buscar pagamentos do pedido","out":"2 pagamentos de R$ 189,90"},
+        {"by":"model","llm":true,"title":"Consultar a política de estorno","out":"Permitido, com aprovação humana"},
+        {"by":"model","llm":true,"title":"Enviar estorno para aprovação","out":"Solicitação criada"},
+        {"by":"model","llm":true,"title":"Encerrar e responder","out":"“Confirmamos a duplicidade…”"}
+      ]}
+    ]
+  },
+  {
+    "label":"2. Causa inesperada",
+    "ticket":"Fui cobrado duas vezes! Só fiz o pedido 4821.",
+    "lesson":"Aqui a autonomia se paga. A segunda cobrança era de outra origem, e ninguém havia desenhado esse caminho. O agente usou o que viu no passo 1 para escolher o passo 2.",
+    "lanes":[
+      {"name":"Workflow","result":"Não resolvido. Foi para a fila de uma pessoa.","steps":[
+        {"by":"code","llm":true,"title":"Classificar a mensagem","out":"Categoria: cobrança duplicada"},
+        {"by":"code","title":"Buscar pagamentos do pedido","out":"1 pagamento de R$ 189,90"},
+        {"by":"code","title":"Regra: há dois pagamentos iguais?","out":"Não. Sem caminho previsto"}
+      ]},
+      {"name":"Agente","result":"Resolvido, com a causa explicada ao cliente.","steps":[
+        {"by":"model","llm":true,"title":"Buscar pagamentos do pedido","out":"1 pagamento de R$ 189,90"},
+        {"by":"model","llm":true,"title":"Buscar todas as cobranças do cliente","out":"Há outra: renovação da assinatura"},
+        {"by":"model","llm":true,"title":"Consultar a assinatura","out":"Renovou ontem. Cancelável em 7 dias"},
+        {"by":"model","llm":true,"title":"Encerrar e responder","out":"“A segunda cobrança é da assinatura…”"}
+      ]}
+    ]
+  },
+  {
+    "label":"3. Sistema fora do ar",
+    "ticket":"Fui cobrado duas vezes no pedido 4821!",
+    "lesson":"O desfecho foi igual, mas o agente insistiu e gastou 5 chamadas ao modelo, contra 1 do workflow. Quem o parou foi o código. Por isso autonomia sempre vem com limite.",
+    "lanes":[
+      {"name":"Workflow","result":"Não resolvido. Foi para a fila de uma pessoa.","steps":[
+        {"by":"code","llm":true,"title":"Classificar a mensagem","out":"Categoria: cobrança duplicada"},
+        {"by":"code","title":"Buscar pagamentos do pedido","out":"Erro: serviço indisponível"},
+        {"by":"code","title":"Tentar mais uma vez","out":"Erro. Encaminhar para uma pessoa"}
+      ]},
+      {"name":"Agente","result":"Não resolvido. Foi para a fila de uma pessoa.","steps":[
+        {"by":"model","llm":true,"title":"Buscar pagamentos do pedido","out":"Erro: serviço indisponível"},
+        {"by":"model","llm":true,"title":"Buscar de novo","out":"Erro: serviço indisponível"},
+        {"by":"model","llm":true,"title":"Buscar todas as cobranças do cliente","out":"Erro: serviço indisponível"},
+        {"by":"model","llm":true,"title":"Buscar pagamentos pelo CPF","out":"Erro: serviço indisponível"},
+        {"by":"model","llm":true,"title":"Buscar pagamentos do pedido","out":"Erro: serviço indisponível"},
+        {"by":"code","title":"Limite de 5 passos atingido","out":"Encaminhar para uma pessoa"}
+      ]}
+    ]
+  }
+]}
+</script>
+</div>
+
+<h2>A regra: suba só quando o degrau falhar</h2>
+<aside class="side">A documentação da Microsoft é direta: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/overview/">se você consegue escrever uma função para a tarefa, faça isso</a> em vez de usar um agente. O guia de arquitetura do Azure também recomenda <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns">o menor nível de complexidade que atenda com confiabilidade</a>.</aside>
+<p>Pense em uma escada. Comece embaixo e suba apenas quando o degrau atual não resolver. Cada degrau traz mais flexibilidade, e também mais custo e mais formas de falhar.</p>
+
+<ol class="ladder wide">
+  <li><strong>Regra</strong>Dá para escrever um <code>if</code>.<br>Sem IA.</li>
+  <li><strong>Chamada</strong>Precisa entender linguagem, em um passo só.<br>Uma chamada ao modelo.</li>
+  <li><strong>Workflow</strong>São vários passos, e você consegue desenhá-los antes.<br>O código conduz.</li>
+  <li><strong>Agente</strong>O próximo passo depende do que o anterior revelar.<br>O modelo conduz, com limites.</li>
+</ol>
+
+<aside class="side"><strong>E o RAG?</strong> RAG é buscar documentos e entregá-los ao modelo antes da resposta. No RAG padrão a sequência é fixa, então ele funciona como workflow. Quando o modelo decide se e o que buscar, chama-se <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide">RAG agêntico</a>.</aside>
+<p>A pergunta que mais ajuda é: <strong>consigo desenhar o fluxograma antes de ver o caso?</strong> Se sim, você não precisa de um agente.</p>
+
+<h2>A mesma ideia em código</h2>
+<p>Sem framework nenhum, a diferença cabe em poucas linhas. Procure quem escolhe a ferramenta.</p>
+
+<div class="figures wide">
+  <figure>
+<pre><code>tipo = modelo.classificar(ticket)
+<span class="by-code">if tipo == "cobranca":</span>
+    dados = buscar_pagamentos(ticket)
+    resposta = modelo.redigir(dados)
+<span class="by-code">else:</span>
+    enviar_para_pessoa(ticket)</code></pre>
+    <figcaption><strong>Workflow.</strong> O <code>if</code> foi escrito por você.</figcaption>
+  </figure>
+  <figure>
+<pre><code><span class="by-code">for passo in range(LIMITE):</span>
+    <span class="by-model">acao = modelo.decidir(historico)</span>
+    if acao.terminou:
+        return acao.resposta
+    historico += executar(acao)
+enviar_para_pessoa(historico)</code></pre>
+    <figcaption><strong>Agente.</strong> Um laço em que o modelo escolhe a ação. Só isso.</figcaption>
+  </figure>
+</div>
+
+<p>“Workflow” e “agente” são termos do mercado, e você vai encontrá-los nas documentações. Já “regra” e “chamada” são rótulos deste curso. Veja como cada framework expressa a diferença:</p>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Ideia</th><th>LangGraph</th><th>OpenAI Agents SDK</th><th>Microsoft Agent Framework</th><th>CrewAI</th></tr></thead>
+  <tbody>
+    <tr><th class="by-code">O código escolhe</th><td><code>StateGraph</code> com arestas definidas</td><td>Orquestração via código</td><td><code>WorkflowBuilder</code></td><td><code>Flow</code></td></tr>
+    <tr><th class="by-model">O modelo escolhe</th><td>Ciclo entre nó do modelo e nó de ferramentas</td><td><code>Agent</code> + <code>Runner</code></td><td><code>Agent</code></td><td><code>Agent</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Cuidado com o nome da classe:</strong> criar um objeto <code>Agent</code> não garante que o sistema seja um agente. Se o seu código chama três deles em ordem fixa, você tem um workflow. Fontes e mais equivalências na <a target="_blank" rel="noopener" href="../reference/niveis-de-autonomia.html#equivalencias">tabela completa</a>.</p>
+
+<h2>Sua vez: escolha o degrau</h2>
+<p>Cinco dores comuns de empresa. Escolha sempre o degrau mais baixo que resolve.</p>
+
+<div class="quiz-group">
+  <div class="quiz" data-answer="workflow">
+    <p class="q">Jurídico: de todo contrato recebido, extrair as cláusulas, conferir com a lista obrigatória e gerar um parecer.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="Cláusulas são escritas de mil formas. Um if não dá conta de extraí-las.">Regra</button>
+      <button data-value="chamada" data-hint="São três etapas diferentes, e convém verificar cada uma.">Chamada</button>
+      <button data-value="workflow">Workflow</button>
+      <button data-value="agente" data-hint="A ordem é a mesma para todo contrato. O que o modelo teria para decidir?">Agente</button>
+    </div>
+    <p class="why" hidden>As etapas são conhecidas e sempre na mesma ordem. Você desenha o fluxograma antes de ver o contrato.</p>
+  </div>
+
+  <div class="quiz" data-answer="regra">
+    <p class="q">Financeiro: bloquear despesas de viagem acima do teto definido para o cargo.</p>
+    <div class="options">
+      <button data-value="regra">Regra</button>
+      <button data-value="chamada" data-hint="Há algum texto para interpretar aqui, ou só dois números para comparar?">Chamada</button>
+      <button data-value="workflow" data-hint="Há um degrau mais baixo que resolve.">Workflow</button>
+      <button data-value="agente" data-hint="Seria pagar um taxista para atravessar a rua.">Agente</button>
+    </div>
+    <p class="why" hidden>É comparar dois números. Um if é mais barato, mais rápido e fácil de auditar.</p>
+  </div>
+
+  <div class="quiz" data-answer="agente">
+    <p class="q">Contas a pagar: descobrir por que um pagamento não bate com a nota. A causa pode estar no ERP, no banco ou em um e-mail, e cada achado muda onde procurar depois.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="Você teria que prever todas as causas possíveis.">Regra</button>
+      <button data-value="chamada" data-hint="O modelo precisa consultar sistemas várias vezes, não só ler um texto.">Chamada</button>
+      <button data-value="workflow" data-hint="Tente desenhar o fluxograma. A próxima consulta depende do que a anterior revelar.">Workflow</button>
+      <button data-value="agente">Agente</button>
+    </div>
+    <p class="why" hidden>É uma investigação: o próximo passo depende do achado anterior. O agente investiga, e a correção pode continuar exigindo aprovação.</p>
+  </div>
+
+  <div class="quiz" data-answer="chamada">
+    <p class="q">Produto: marcar cada avaliação de cliente como positiva, neutra ou negativa.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="“Ótimo, quebrou no primeiro dia” enganaria uma lista de palavras.">Regra</button>
+      <button data-value="chamada">Chamada</button>
+      <button data-value="workflow" data-hint="Quantas etapas existem de fato?">Workflow</button>
+      <button data-value="agente" data-hint="Não há ferramenta para usar nem passo seguinte para decidir.">Agente</button>
+    </div>
+    <p class="why" hidden>Exige entender linguagem, inclusive ironia, mas termina em um único passo.</p>
+  </div>
+
+  <div class="quiz" data-answer="workflow">
+    <p class="q">RH: para cada dúvida sobre férias, buscar o trecho na política interna, juntar à pergunta e responder.</p>
+    <div class="options">
+      <button data-value="regra" data-hint="As pessoas perguntam a mesma coisa de muitas formas diferentes.">Regra</button>
+      <button data-value="chamada" data-hint="Sozinho, o modelo não conhece a política da sua empresa. Falta uma etapa.">Chamada</button>
+      <button data-value="workflow">Workflow</button>
+      <button data-value="agente" data-hint="Buscar, juntar e responder acontece sempre nessa ordem. Releia a nota sobre RAG.">Agente</button>
+    </div>
+    <p class="why" hidden>Este é o RAG padrão: buscar, juntar, responder. A sequência é fixa, então o código conduz.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Sem olhar para cima</h2>
+<p>Tente lembrar antes de ler as opções. O esforço de recordar é o que fixa.</p>
+
+<div class="quiz-group">
+  <div class="quiz stacked" data-answer="b">
+    <p class="q">O que separa um workflow de um agente?</p>
+    <div class="options">
+      <button data-value="a" data-hint="O mesmo modelo pode servir aos dois.">Qual modelo executa a tarefa</button>
+      <button data-value="b">Quem escolhe o próximo passo</button>
+      <button data-value="c" data-hint="A hospedagem não muda quem está no comando.">Onde o código fica hospedado</button>
+    </div>
+    <p class="why" hidden>No workflow, o código escolhe. No agente, o modelo escolhe.</p>
+  </div>
+
+  <div class="quiz stacked" data-answer="c">
+    <p class="q">O modelo classifica um e-mail, e um if envia para a fila correspondente. O que é isso?</p>
+    <div class="options">
+      <button data-value="a" data-hint="Classificar não é conduzir. Quem escolheu o caminho depois?">Agente, porque o modelo participa</button>
+      <button data-value="b" data-hint="Quem classifica aqui é o modelo, não o código.">Regra, porque o código classifica</button>
+      <button data-value="c">Workflow, porque o código escolhe</button>
+    </div>
+    <p class="why" hidden>Ter IA em uma etapa não faz dele um agente. Esse padrão se chama roteamento, e você vai encontrá-lo de novo.</p>
+  </div>
+
+  <div class="quiz stacked" data-answer="a">
+    <p class="q">Por que um agente precisa de um limite de passos?</p>
+    <div class="options">
+      <button data-value="a">Ele pode repetir tentativas sem parar</button>
+      <button data-value="b" data-hint="As ferramentas são definidas por você e continuam lá.">Ele pode perder ferramentas sem aviso</button>
+      <button data-value="c" data-hint="As credenciais ficam no seu código, fora do alcance dessa decisão.">Ele pode trocar credenciais sem aviso</button>
+    </div>
+    <p class="why" hidden>Foi o que ocorreu no caso 3. O limite fica no código, fora do controle do modelo.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Leve para a sua empresa</h2>
+<div class="ask">
+  <p>Escolha uma dor real do seu trabalho e me mande no chat:</p>
+  <p><em>“A dor é ___. O degrau mais baixo que resolve é ___, porque ___.”</em></p>
+  <p>Eu aponto o que ficou frágil no raciocínio, e a próxima aula parte do seu caso. Se algo aqui não ficou claro, pergunte também: sou seu professor neste curso.</p>
+</div>
+
+<h2>Leitura recomendada</h2>
+<p><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, da Anthropic (em inglês). Leia agora só as seções “What are agents?” e “When (and when not) to use agents”. O próprio texto avisa que as ferramentas citadas mudaram desde dezembro de 2024, então fique com os conceitos.</p>
+<p><strong>A seguir:</strong> <a target="_blank" rel="noopener" href="0002-o-que-acontece-em-cada-volta.html">Aula 2: O que acontece em cada volta do agente?</a></p>
+
+</article>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/trace-compare.js"></script>
+</body>
+</html>

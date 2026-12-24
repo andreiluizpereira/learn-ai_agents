@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referência: glossário</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+<nav class="nav" aria-label="Curso">
+  <span>Referência</span>
+  <a target="_blank" rel="noopener" href="../lessons/0001-quem-decide-o-proximo-passo.html">Aula 1: Quem decide o próximo passo?</a>
+  <a target="_blank" rel="noopener" href="../lessons/0002-o-que-acontece-em-cada-volta.html">Aula 2: O que acontece em cada volta?</a>
+  <a target="_blank" rel="noopener" href="../lessons/0003-o-agente-disse-que-passou.html">Aula 3: E a prova?</a>
+  <a target="_blank" rel="noopener" href="niveis-de-autonomia.html">Níveis de autonomia</a>
+</nav>
+
+<h1>Glossário</h1>
+<p class="lede">Os termos do curso, sempre com o mesmo sentido. Cresce a cada aula.</p>
+
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Termo</th><th>Significado</th><th>Em inglês</th><th>Analogia</th></tr></thead>
+  <tbody>
+    <tr><th>Agente</th><td>Sistema em que o modelo escolhe o próximo passo e as ferramentas, em ciclo, até concluir ou atingir um limite.</td><td><em>agent</em></td><td>Taxista que recebe só o destino</td></tr>
+    <tr><th>Chamada</th><td>Um único pedido ao modelo, com uma única resposta.</td><td><em>LLM call</em></td><td>Uma pergunta a um especialista</td></tr>
+    <tr><th>Corretor</th><td>Quem compara o observado com o esperado: código, modelo ou pessoa. Nunca o próprio agente avaliado.</td><td><em>grader</em></td><td>O professor que corrige a prova</td></tr>
+    <tr><th>Evidência</th><td>O que o produto gerou e o código mediu, independente do que o agente afirma.</td><td><em>outcome</em></td><td>A prova respondida, não o bilhete “tirei 10”</td></tr>
+    <tr><th>Ferramenta</th><td>Função que o modelo pode pedir para executar: consultar um sistema, buscar um documento, criar um registro.</td><td><em>tool</em></td><td>Os sistemas a que um funcionário tem acesso</td></tr>
+    <tr><th>Gabarito</th><td>O resultado esperado, definido antes de o agente trabalhar.</td><td><em>ground truth, reference solution</em></td><td>O gabarito da prova</td></tr>
+    <tr><th>Histórico</th><td>Tudo o que o modelo recebe a cada volta: instruções, ferramentas disponíveis, tarefa, pedidos e resultados anteriores.</td><td><em>context, message history</em></td><td>O caderno lido ao telefone</td></tr>
+    <tr><th>Limite de passos</th><td>Máximo de voltas que o código permite ao agente antes de interrompê-lo.</td><td><em>max turns, max iterations</em></td><td>Teto do taxímetro</td></tr>
+    <tr><th>Modelo</th><td>O modelo de linguagem (LLM) que interpreta e gera texto. Sozinho, não executa nada nos seus sistemas.</td><td><em>LLM</em></td><td>O especialista, sem acesso a computador</td></tr>
+    <tr><th>Pedido</th><td>Texto estruturado em que o modelo indica a ferramenta e os argumentos. Nada roda até o código executar.</td><td><em>tool call</em></td><td>“Abra o log”, dito ao telefone</td></tr>
+    <tr><th>RAG</th><td>Buscar documentos relevantes e entregá-los ao modelo junto com a pergunta. Na forma padrão, é um workflow.</td><td><em>retrieval-augmented generation</em></td><td>Prova com consulta</td></tr>
+    <tr><th>RAG agêntico</th><td>RAG em que o modelo decide se busca, onde e quantas vezes.</td><td><em>agentic RAG</em></td><td>Pesquisador solto na biblioteca</td></tr>
+    <tr><th>Regra</th><td>Lógica comum de programação, sem IA.</td><td><em>rule, function</em></td><td>Catraca</td></tr>
+    <tr><th>Resultado</th><td>O que a ferramenta devolveu, anotado pelo código no histórico.</td><td><em>tool result, observation</em></td><td>O que o operador anota no caderno</td></tr>
+    <tr><th>Roteamento</th><td>Workflow em que uma classificação define qual caminho o código segue.</td><td><em>routing</em></td><td>Triagem do hospital</td></tr>
+    <tr><th>Sistema agêntico</th><td>Nome amplo que cobre tanto workflows quanto agentes.</td><td><em>agentic system</em></td><td>“Transporte”, que inclui trem e táxi</td></tr>
+    <tr><th>Volta</th><td>Uma leitura do histórico pelo modelo, seguida de um pedido ou da resposta final.</td><td><em>turn, iteration</em></td><td>Uma instrução do especialista</td></tr>
+    <tr><th>Workflow</th><td>Sistema em que o código define o caminho, mesmo que o modelo trabalhe em algumas etapas.</td><td><em>workflow</em></td><td>Trem sobre trilhos</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>O que é termo do mercado e o que é do curso:</strong> “regra”, “chamada”, “pedido”, “volta”, “limite de passos”, “corretor” e “gabarito” são rótulos que uso aqui para simplificar. Os demais você encontra nas documentações, em inglês ou em português.</p>
+<p>Definições de agente, workflow, roteamento e sistema agêntico baseadas em <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>. RAG vem do <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.11401">artigo de Lewis et al. (2020)</a>, e a distinção do RAG agêntico, do <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide">guia de RAG do Azure</a>.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 3: O agente disse que passou. E a prova?</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+
+<nav class="nav" aria-label="Curso">
+  <span>Aula 3</span>
+  <a target="_blank" rel="noopener" href="0002-o-que-acontece-em-cada-volta.html">Aula 2</a>
+  <a target="_blank" rel="noopener" href="../reference/agente-de-teste-desktop.html">Referência: agente de teste para desktop</a>
+  <a target="_blank" rel="noopener" href="../reference/glossario.html">Glossário</a>
+</nav>
+
+<h1>O agente disse que passou. E a prova?</h1>
+<p class="lede">Ao terminar, você vai saber exigir de um agente uma prova que ele não escreveu, e escolher quem confere.</p>
+
+<h2>Aquecimento</h2>
+<div class="quiz-group">
+  <div class="quiz stacked" data-answer="a">
+    <p class="q">O agente pede <code>fechar_task</code>, e ninguém programou uma aprovação. O que acontece?</p>
+    <div class="options">
+      <button data-value="a">O código executa o pedido direto</button>
+      <button data-value="b" data-hint="Quem faria o modelo esperar? Isso teria que estar programado.">O modelo aguarda a sua aprovação</button>
+      <button data-value="c" data-hint="O código só recusa o que alguém mandou recusar.">O código recusa o pedido sozinho</button>
+    </div>
+    <p class="why" hidden>O operador da ligação só estranha o que foi programado para estranhar. A aprovação que você pediu precisa existir no código.</p>
+  </div>
+</div>
+
+<h2>A dor: um relatório convincente</h2>
+<p>O agente testou a criação de uma peça no Promob e entregou o relatório abaixo. Para cada linha, decida se confia. Só depois a prova aparece.</p>
+<p>Os dados são inventados para o exercício.</p>
+
+<div class="claims wide">
+<script type="application/json">
+{
+  "claims":[
+    {"text":"“A peça foi criada com 600 × 400 mm.”","verdict":"ok","evidence":"XML exportado: 600 × 400 mm","note":"O valor foi lido do arquivo que o produto gerou."},
+    {"text":"“O programa de máquina foi gerado com sucesso.”","verdict":"bad","evidence":"O arquivo existe, mas tem 0 bytes","note":"O agente leu “Programas gerados” na tela e acreditou."},
+    {"text":"“A furação da peça está correta.”","verdict":"bad","evidence":"Projeto de referência: 8 furos. Arquivo gerado: 6 furos","note":"O agente olhou a imagem e não contou os furos."},
+    {"text":"“O desenho técnico está claro e bem organizado.”","verdict":"human","evidence":"Nenhum campo do arquivo mede clareza","note":"Aqui o relatório deve trazer o desenho anexado, para você olhar."}
+  ],
+  "lesson":"Só uma das quatro linhas foi confirmada, e o texto soava igualmente seguro em todas. Lendo apenas o relatório, você não teria como separar as certas das erradas."
+}
+</script>
+</div>
+
+<h2>A analogia: corrigir a própria prova</h2>
+<p>Um aluno faz a prova, corrige sozinho e entrega um bilhete: “tirei 10”. O bilhete pode até estar certo, mas não prova nada.</p>
+<p>O relatório do agente é esse bilhete. Para confiar na nota, faltam duas coisas: o <strong>gabarito</strong>, feito antes da prova, e um <strong>corretor</strong> que não seja o aluno.</p>
+<aside class="side"><strong>Onde a analogia falha:</strong> o aluno pode mentir de propósito. O agente não precisa de má-fé: ele descreve com segurança o que acredita ter acontecido.</aside>
+<p>A Anthropic faz a mesma separação ao avaliar agentes. Um agente de viagens pode dizer “seu voo foi reservado”, mas <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">o que conta é se a reserva existe no banco de dados</a>.</p>
+
+<h2>O desenho que resolve</h2>
+<div class="figures wide" style="grid-template-columns:1fr">
+  <figure style="max-width:52rem">
+    <svg viewBox="0 0 780 270" role="img" aria-label="O agente opera o produto. O produto gera um arquivo. O código compara o arquivo com o gabarito definido antes. A comparação gera o relatório, que vai para a sua aprovação.">
+      <defs>
+        <marker id="em" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ad4310"/></marker>
+        <marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c5a99"/></marker>
+      </defs>
+      <circle class="box" cx="60" cy="80" r="42"/><text x="60" y="85">Agente</text>
+      <rect class="box" x="180" y="54" width="110" height="52" rx="4"/><text x="235" y="85">Produto</text>
+      <rect class="box" x="370" y="54" width="120" height="52" rx="4"/><text x="430" y="85">Observado</text>
+      <rect class="box" x="370" y="190" width="120" height="52" rx="4"/><text x="430" y="221">Esperado</text>
+      <rect class="box" x="560" y="122" width="100" height="52" rx="4"/><text x="610" y="153">Comparar</text>
+      <rect class="box" x="710" y="122" width="62" height="52" rx="4"/><text x="741" y="153">Você</text>
+      <path class="m-line" d="M102 80H177" marker-end="url(#em)"/>
+      <text class="m-text" x="140" y="44">opera</text>
+      <path class="c-line" d="M290 80H367" marker-end="url(#ec)"/>
+      <text class="c-text" x="329" y="44">exporta</text>
+      <path class="c-line" d="M490 84L562 119" marker-end="url(#ec)"/>
+      <path class="c-line" d="M490 212L562 177" marker-end="url(#ec)"/>
+      <path class="c-line" d="M660 148H707" marker-end="url(#ec)"/>
+      <text class="c-text" x="684" y="110">relatório</text>
+      <text x="238" y="221">definido antes, por vocês</text>
+    </svg>
+    <figcaption><strong>O agente opera, mas não dá a nota.</strong> Depois que o produto exporta, todas as setas são azuis.</figcaption>
+  </figure>
+</div>
+<ul>
+  <li><strong>Esperado:</strong> o gabarito, definido antes. Por exemplo, um projeto de referência que você já validou.</li>
+  <li><strong>Observado:</strong> o que o <em>produto</em> gerou, medido por código.</li>
+  <li><strong>Comparação:</strong> feita por alguém que não seja o agente testado.</li>
+</ul>
+<aside class="side">A documentação da integração Builder/ERP diz que <a target="_blank" rel="noopener" href="https://suporte.promob.com/hc/pt-br/articles/31121910202129-Plugin-Builder-Integra%C3%A7%C3%A3o-ERP-Promob-Treinamento">o XML leva características, roteiro das peças, programas de máquinas e desenhos das furações</a>. Você sabe melhor do que eu se o seu cenário de teste usa essa exportação.</aside>
+<p>Você tem uma vantagem: o Promob já gera arquivos. Medida e número de furos podem ser lidos de um arquivo, sem depender do que o agente viu na tela 3D.</p>
+
+<h2>Quem confere?</h2>
+<p>Há três tipos de corretor. A recomendação da Anthropic é usar <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">código sempre que possível, modelo quando necessário e pessoas com critério</a>.</p>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Corretor</th><th>Serve para</th><th>No Promob</th><th>Cuidado</th></tr></thead>
+  <tbody>
+    <tr><th class="by-code">Código</th><td>O que dá para medir ou comparar</td><td>Medidas, quantidade de furos, arquivo vazio</td><td>Pode reprovar uma variação que era válida</td></tr>
+    <tr><th class="by-model">Modelo</th><td>Texto e critérios descritos em palavras</td><td>A mensagem de erro explica o que fazer?</td><td>Varia entre execuções. Confira contra o seu julgamento</td></tr>
+    <tr><th>Pessoa</th><td>Julgamento de especialista</td><td>O desenho técnico está claro para a fábrica?</td><td>Cara e lenta. Vocês são só dois</td></tr>
+  </tbody>
+</table>
+</div>
+<aside class="side"><strong>Um acerto não basta.</strong> Um agente que acerta 75% das vezes tem só cerca de <a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">42% de chance de acertar três seguidas</a>. Repita o mesmo caso antes de confiar.</aside>
+<p>Essa última linha é a sua dor. Se você precisar refazer o teste para confiar no relatório, o agente não economizou nada. Com a comparação pronta, você só olha o que falhou e o que exige os seus olhos.</p>
+
+<h2>O freio em código</h2>
+<figure class="wide" style="max-width:44rem">
+<pre><code>saidas    = <span class="by-model">agente.executar(caso)</span>
+<span class="by-code">medidas   = ler_arquivos(saidas)</span>
+<span class="by-code">falhas    = comparar(medidas, gabarito[caso])</span>
+relatorio = modelo.redigir(medidas, falhas)
+
+<span class="by-code">if falhas:</span>
+    abrir_bug_para_revisao(relatorio)
+<span class="by-code">elif qa_aprovou(relatorio):</span>
+    fechar_task(caso)</code></pre>
+<figcaption>O modelo ainda redige o relatório, mas a partir de medidas que não são dele. Por fora, isto é um workflow com um agente dentro.</figcaption>
+</figure>
+
+<h2>Sua vez: escolha o corretor</h2>
+<div class="quiz-group">
+  <div class="quiz" data-answer="modelo">
+    <p class="q">A mensagem de erro diz ao usuário o que fazer em seguida.</p>
+    <div class="options">
+      <button data-value="codigo" data-hint="Que medida o código tiraria de uma frase escrita livremente?">Código</button>
+      <button data-value="modelo">Modelo</button>
+      <button data-value="pessoa" data-hint="Funciona, mas gasta o recurso mais escasso do time em algo que dá para descrever em palavras.">Pessoa</button>
+    </div>
+    <p class="why" hidden>É interpretar texto com um critério claro. Vale conferir algumas respostas dele contra a sua opinião.</p>
+  </div>
+  <div class="quiz" data-answer="codigo">
+    <p class="q">O programa de máquina tem 8 furos, como no projeto de referência.</p>
+    <div class="options">
+      <button data-value="codigo">Código</button>
+      <button data-value="modelo" data-hint="Contar em um arquivo é exato para o código. Por que aceitar variação?">Modelo</button>
+      <button data-value="pessoa" data-hint="Contar furos toda noite não é um bom uso de um QA.">Pessoa</button>
+    </div>
+    <p class="why" hidden>É contar e comparar com o gabarito: rápido, barato e igual toda vez.</p>
+  </div>
+  <div class="quiz" data-answer="pessoa">
+    <p class="q">A nova forma de montar o móvel em 3D ficou natural para o projetista.</p>
+    <div class="options">
+      <button data-value="codigo" data-hint="Dá para medir o tempo de clique, mas não se parece natural.">Código</button>
+      <button data-value="modelo" data-hint="Ele não projeta móveis todo dia. Quem teria autoridade para dizer?">Modelo</button>
+      <button data-value="pessoa">Pessoa</button>
+    </div>
+    <p class="why" hidden>É experiência de uso de um especialista. Reserve os seus olhos para isto.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Sem olhar para cima</h2>
+<div class="quiz-group">
+  <div class="quiz stacked" data-answer="b">
+    <p class="q">Qual é a prova mais forte de que o teste passou?</p>
+    <div class="options">
+      <button data-value="a" data-hint="É o bilhete do aluno que corrigiu a própria prova.">O relatório que o agente escreveu</button>
+      <button data-value="b">O arquivo que o software exportou</button>
+      <button data-value="c" data-hint="O raciocínio ajuda a entender o caminho, mas também vem do agente.">O raciocínio que o modelo mostrou</button>
+    </div>
+    <p class="why" hidden>Ele vem do produto, não do agente. Comparado com o gabarito, vira prova.</p>
+  </div>
+  <div class="quiz stacked" data-answer="c">
+    <p class="q">Quando o resultado esperado deve ser definido?</p>
+    <div class="options">
+      <button data-value="a" data-hint="Gabarito escrito depois da prova tende a combinar com as respostas.">Depois de o agente terminar</button>
+      <button data-value="b" data-hint="No meio do caminho, o gabarito pode se ajustar ao que apareceu.">Enquanto o agente roda tudo</button>
+      <button data-value="c">Antes de o agente trabalhar</button>
+    </div>
+    <p class="why" hidden>Só assim ele é um gabarito, e não uma justificativa.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Leve para o seu time</h2>
+<div class="ask">
+  <p>Escolha <strong>um</strong> bug real do Promob, já corrigido, e me mande no chat:</p>
+  <ol>
+    <li><strong>Esperado:</strong> qual era o resultado certo?</li>
+    <li><strong>Observado:</strong> em que arquivo ou campo o erro aparecia?</li>
+    <li><strong>Corretor:</strong> código, modelo ou pessoa?</li>
+  </ol>
+  <p>Um bug já corrigido é ótimo para começar, porque você conhece a resposta: dá para verificar se o agente o encontraria na versão antiga. Se o erro só aparece na tela 3D, conte também, porque esse caso é mais difícil. Dúvidas são bem-vindas: sou seu professor neste curso.</p>
+</div>
+
+<h2>Leitura recomendada</h2>
+<p><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>, da Anthropic (em inglês). Leia “The structure of an evaluation” e “Types of graders for agents”. Como QA, você vai reconhecer quase tudo.</p>
+<p><strong>A seguir:</strong> RAG. De onde o agente tira o resultado esperado quando ele está escrito em uma US ou em um manual?</p>
+
+</article>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/claim-check.js"></script>
+</body>
+</html>
