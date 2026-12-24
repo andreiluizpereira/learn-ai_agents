@@ -13,6 +13,7 @@
   <a target="_blank" rel="noopener" href="../lessons/0001-quem-decide-o-proximo-passo.html">Aula 1: Quem decide o próximo passo?</a>
   <a target="_blank" rel="noopener" href="../lessons/0002-o-que-acontece-em-cada-volta.html">Aula 2: O que acontece em cada volta?</a>
   <a target="_blank" rel="noopener" href="../lessons/0003-o-agente-disse-que-passou.html">Aula 3: E a prova?</a>
+  <a target="_blank" rel="noopener" href="../lessons/0004-api-ou-rag.html">Aula 4: API ou RAG?</a>
   <a target="_blank" rel="noopener" href="niveis-de-autonomia.html">Níveis de autonomia</a>
 </nav>
 
@@ -25,12 +26,14 @@
   <tbody>
     <tr><th>Agente</th><td>Sistema em que o modelo escolhe o próximo passo e as ferramentas, em ciclo, até concluir ou atingir um limite.</td><td><em>agent</em></td><td>Taxista que recebe só o destino</td></tr>
     <tr><th>Chamada</th><td>Um único pedido ao modelo, com uma única resposta.</td><td><em>LLM call</em></td><td>Uma pergunta a um especialista</td></tr>
+    <tr><th>Corpus</th><td>Conjunto de documentos que uma busca pode consultar.</td><td><em>corpus</em></td><td>Uma coleção organizada de fontes</td></tr>
     <tr><th>Corretor</th><td>Quem compara o observado com o esperado: código, modelo ou pessoa. Nunca o próprio agente avaliado.</td><td><em>grader</em></td><td>O professor que corrige a prova</td></tr>
     <tr><th>Evidência</th><td>O que o produto gerou e o código mediu, independente do que o agente afirma.</td><td><em>outcome</em></td><td>A prova respondida, não o bilhete “tirei 10”</td></tr>
     <tr><th>Ferramenta</th><td>Função que o modelo pode pedir para executar: consultar um sistema, buscar um documento, criar um registro.</td><td><em>tool</em></td><td>Os sistemas a que um funcionário tem acesso</td></tr>
     <tr><th>Gabarito</th><td>O resultado esperado, definido antes de o agente trabalhar.</td><td><em>ground truth, reference solution</em></td><td>O gabarito da prova</td></tr>
     <tr><th>Histórico</th><td>Tudo o que o modelo recebe a cada volta: instruções, ferramentas disponíveis, tarefa, pedidos e resultados anteriores.</td><td><em>context, message history</em></td><td>O caderno lido ao telefone</td></tr>
     <tr><th>Limite de passos</th><td>Máximo de voltas que o código permite ao agente antes de interrompê-lo.</td><td><em>max turns, max iterations</em></td><td>Teto do taxímetro</td></tr>
+    <tr><th>Metadado</th><td>Informação que descreve uma fonte, como jurisdição, tribunal, tipo e data do documento.</td><td><em>metadata</em></td><td>A etiqueta na pasta do processo</td></tr>
     <tr><th>Modelo</th><td>O modelo de linguagem (LLM) que interpreta e gera texto. Sozinho, não executa nada nos seus sistemas.</td><td><em>LLM</em></td><td>O especialista, sem acesso a computador</td></tr>
     <tr><th>Pedido</th><td>Texto estruturado em que o modelo indica a ferramenta e os argumentos. Nada roda até o código executar.</td><td><em>tool call</em></td><td>“Abra o log”, dito ao telefone</td></tr>
     <tr><th>RAG</th><td>Buscar documentos relevantes e entregá-los ao modelo junto com a pergunta. Na forma padrão, é um workflow.</td><td><em>retrieval-augmented generation</em></td><td>Prova com consulta</td></tr>

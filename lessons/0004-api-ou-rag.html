@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 4: API ou RAG?</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<article>
+
+<nav class="nav" aria-label="Curso">
+  <span>Aula 4</span>
+  <a target="_blank" rel="noopener" href="0003-o-agente-disse-que-passou.html">Aula 3</a>
+  <a target="_blank" rel="noopener" href="../reference/glossario.html">Glossário</a>
+  <a target="_blank" rel="noopener" href="../reference/niveis-de-autonomia.html">Níveis de autonomia</a>
+</nav>
+
+<h1>API ou RAG?</h1>
+<p class="lede">Ao terminar, você vai escolher a fonte de informação pelo tipo de pergunta — sem pedir ao modelo para adivinhar o que um sistema poderia consultar.</p>
+
+<h2>Duas perguntas no WhatsApp</h2>
+<p>Imagine que um cliente envie uma mensagem ao agente do escritório:</p>
+<ul>
+  <li>“Qual foi a última movimentação deste processo?”</li>
+  <li>“Que fundamento a decisão usou?”</li>
+</ul>
+<p>Parecem perguntas parecidas: ambas são sobre um processo. Mas pedem coisas diferentes. A primeira consulta um dado estruturado, cuja atualização depende da fonte; a segunda precisa do texto da decisão e de uma leitura do seu conteúdo.</p>
+
+<div class="quiz-group">
+  <div class="quiz stacked" data-answer="a">
+    <p class="q">Qual fonte combina melhor com a pergunta sobre a movimentação mais recente?</p>
+    <div class="options">
+      <button data-value="a">Consultar movimentos pela API</button>
+      <button data-value="b" data-hint="Uma busca textual pode encontrar documentos, mas não é a fonte mais direta para consultar um campo atualizado.">Buscar trecho no acervo</button>
+      <button data-value="c" data-hint="Se existe uma fonte consultável, a resposta não deve vir da memória do modelo.">Inventar com o modelo</button>
+    </div>
+    <p class="why" hidden>Uma API pode devolver o dado estruturado do sistema de origem. O código pode registrar também quando fez a consulta.</p>
+  </div>
+</div>
+
+<h2>O que cada caminho entrega</h2>
+<div class="table-scroll wide">
+<table>
+  <thead><tr><th>Pergunta</th><th>Caminho inicial</th><th>O que alimenta a resposta</th><th>O que citar</th></tr></thead>
+  <tbody>
+    <tr><td>Qual foi a movimentação mais recente?</td><td>Consultar a API adequada ao processo</td><td>Campos retornados, como movimento e data</td><td>Fonte, processo, data indicada e horário da consulta</td></tr>
+    <tr><td>Que fundamento consta na decisão?</td><td>Buscar o texto da decisão numa fonte confiável</td><td>Trechos recuperados, com contexto e metadados</td><td>Tribunal, número do processo, documento e trecho</td></tr>
+    <tr><td>Que regra aparece numa lei?</td><td>Recuperar o texto da lei na versão pertinente</td><td>Trechos recuperados, com contexto e metadados</td><td>Identificação da norma, artigo e endereço da fonte</td></tr>
+  </tbody>
+</table>
+</div>
+<aside class="side"><strong>Exemplo brasileiro:</strong> o CNJ descreve a API Pública do DataJud como fonte de metadados de processos públicos, incluindo capa e movimentações. Isso não significa que essa API forneça o texto integral de toda lei ou decisão.</aside>
+
+<h2>O desenho: uma escolha explícita</h2>
+<div class="figures wide">
+  <figure>
+    <svg viewBox="0 0 780 300" role="img" aria-label="A mensagem do WhatsApp passa por um roteador no código. Perguntas sobre movimentações seguem para uma API estruturada. Perguntas sobre fundamentos seguem para uma busca documental e depois para o modelo. Os resultados voltam com suas fontes.">
+      <defs>
+        <marker id="a4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--code)"/></marker>
+      </defs>
+      <rect class="box" x="12" y="120" width="110" height="52" rx="4"/><text x="67" y="151">WhatsApp</text>
+      <rect class="box" x="180" y="120" width="132" height="52" rx="4"/><text x="246" y="151">Roteia (código)</text>
+      <rect class="box" x="388" y="40" width="150" height="52" rx="4"/><text x="463" y="71">API do processo</text>
+      <rect class="box" x="388" y="208" width="150" height="52" rx="4"/><text x="463" y="239">Busca documental</text>
+      <rect class="box" x="598" y="208" width="150" height="52" rx="4"/><text x="673" y="239">Modelo sintetiza</text>
+      <path class="c-line" d="M122 137L177 137" marker-end="url(#a4c)"/>
+      <path class="c-line" d="M312 132L385 83" marker-end="url(#a4c)"/>
+      <path class="c-line" d="M312 160L385 217" marker-end="url(#a4c)"/>
+      <path class="c-line" d="M538 234H595" marker-end="url(#a4c)"/>
+      <text class="c-text" x="346" y="88">andamento</text>
+      <text class="c-text" x="346" y="218">texto jurídico</text>
+      <text class="m-text" x="568" y="192">trechos + fontes</text>
+      <text x="463" y="112">dado + consulta registrada</text>
+    </svg>
+    <figcaption>O código escolhe o caminho inicial; a API devolve campos, e a busca entrega trechos para o modelo sintetizar.</figcaption>
+  </figure>
+</div>
+
+<h2>RAG não é um agente por si só</h2>
+<p>Num RAG padrão, o caminho pode ser fixo: receber a pergunta, buscar, selecionar trechos, montar o contexto e pedir a resposta ao modelo. A documentação de arquitetura da Microsoft descreve esse fluxo como um workflow — o código decide quando e onde buscar.</p>
+<p>O modelo pode resumir uma decisão, mas a recuperação deve trazer material suficiente para conferir o resumo. Se a busca não encontrar uma fonte adequada ou atual, o agente não deve preencher a lacuna com uma resposta plausível: deve dizer o que não conseguiu verificar ou pedir revisão do advogado.</p>
+<aside class="side"><strong>Onde a analogia falha:</strong> pense na biblioteca de um escritório. Um RAG não entende sozinho qual livro é a lei vigente nem se a decisão vale para o caso; alguém precisa selecionar e identificar as fontes, e avaliar a resposta.</aside>
+
+<h2>Escolha o caminho</h2>
+<div class="quiz-group">
+  <div class="quiz" data-answer="b">
+    <p class="q">Você quer descobrir o fundamento escrito num acórdão específico.</p>
+    <div class="options">
+      <button data-value="a" data-hint="Metadados do processo podem apontar para o caso, mas não substituem a leitura do acórdão.">Consultar dados do processo</button>
+      <button data-value="b">Buscar texto do acórdão</button>
+      <button data-value="c" data-hint="A resposta precisa ser verificável na fonte, não lembrada pelo modelo.">Perguntar só ao modelo</button>
+    </div>
+    <p class="why" hidden>Para resumir fundamentos, recupere primeiro o texto da decisão numa fonte apropriada e inclua sua identificação na resposta.</p>
+  </div>
+  <div class="quiz" data-answer="b">
+    <p class="q">A busca não encontrou fonte atual que sustente a resposta. O que fazer?</p>
+    <div class="options">
+      <button data-value="a" data-hint="Uma referência inventada parece convincente, mas não pode ser conferida.">Resposta direta sem citar fonte</button>
+      <button data-value="b">Informar limite e pedir revisão</button>
+      <button data-value="c" data-hint="Uma referência plausível não é evidência se não aponta para um documento real.">Inventar uma referência plausível agora</button>
+    </div>
+    <p class="why" hidden>Sem evidência suficiente, o sistema deve expor a lacuna e encaminhar a revisão, não improvisar.</p>
+  </div>
+  <p class="quiz-score"></p>
+</div>
+
+<h2>Uma boa resposta deixa rastro</h2>
+<p>Guarde junto da resposta o suficiente para alguém conferir o caminho: identificador da fonte, jurisdição, tribunal quando aplicável, tipo de documento, data indicada na fonte, horário da consulta e trecho usado. A hora em que o SaaS consultou a API não prova que a fonte foi atualizada naquele instante. Esses metadados ajudam a evitar que uma busca misture materiais diferentes. A seleção e a atualização das fontes continuam sendo decisões do produto — embeddings não conferem autoridade nem vigência.</p>
+<pre class="wide"><code>pergunta
+  → escolher a fonte apropriada
+  → recuperar dados ou trechos identificáveis
+  → redigir sem ultrapassar as evidências
+  → apresentar resposta + fontes + data da consulta
+  → revisão humana quando faltar evidência</code></pre>
+<p>Este é um exemplo didático brasileiro, não uma resposta jurídica. Antes de integrar serviços reais, é preciso confirmar as jurisdições, as fontes autorizadas e as condições de uso aplicáveis ao produto.</p>
+
+<h2>Sua vez</h2>
+<div class="ask">
+  <p>Para cada pergunta, escolha uma API, uma busca documental (RAG) ou uma pessoa para revisar:</p>
+  <ol>
+    <li>“Qual foi a movimentação mais recente deste processo?”</li>
+    <li>“Que fundamento o tribunal usou nesta decisão?”</li>
+    <li>“A resposta da busca não mostra de qual versão da norma veio o trecho.”</li>
+  </ol>
+  <p>Explique também qual evidência você mostraria ao advogado. Se algo estiver pouco claro, pergunte — sou seu professor neste curso.</p>
+</div>
+
+<h2>Leitura recomendada</h2>
+<p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide">Design and develop a RAG solution</a>, da Microsoft Learn. Leia “RAG architecture” e “Standard RAG vs. agentic RAG”.</p>
+<p>Para o exemplo de consulta estruturada, veja a <a target="_blank" rel="noopener" href="https://www.cnj.jus.br/sistemas/datajud/api-publica/">descrição oficial da API Pública do DataJud</a>, do CNJ.</p>
+<p><strong>A seguir:</strong> como preparar uma coleção de fontes para a busca — e por que cortar documentos em trechos pequenos demais pode fazer o agente perder o contexto.</p>
+
+</article>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

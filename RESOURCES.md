@@ -20,7 +20,7 @@ Todos os links foram abertos em 23/12/2026.
 
 ### RAG
 - [Guia: Design and develop a RAG solution (Azure Architecture Center)](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide)
-  Série que cobre chunking, embeddings, busca e avaliação. Usar para: todo o módulo de RAG e a passagem para RAG agêntico.
+  Define o fluxo padrão de RAG como uma sequência fixa e cobre chunking, embeddings, busca e avaliação. Usar para: distinguir RAG de agente e apoiar todo o módulo de RAG.
 - [Paper: Retrieval-Augmented Generation (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401)
   Origem do termo. Usar para: memória paramétrica e não paramétrica. Só o resumo foi lido até agora.
 
@@ -47,6 +47,8 @@ Todos os links foram abertos em 23/12/2026.
   Conteúdo do XML exportado (peças, programas de máquinas, furações). Usar para: evidência verificável por código.
 
 ### Avaliação e ferramentas
+- [API Pública do DataJud (CNJ)](https://www.cnj.jus.br/sistemas/datajud/api-publica/)
+  Explica o acesso público a metadados de processos e movimentações, com restrições para dados sigilosos. Usar para: exemplo brasileiro de consulta estruturada; não presumir que substitua a busca do texto de leis ou decisões.
 - [Demystifying evals for AI agents (Anthropic)](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
   Resultado contra relato, tipos de corretor, repetição e como começar com 20 a 50 casos reais. Usar para: aula 3 e módulo de produção.
 - [Writing tools for agents (Anthropic)](https://www.anthropic.com/engineering/writing-tools-for-agents)

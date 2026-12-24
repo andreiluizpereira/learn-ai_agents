@@ -1,22 +1,19 @@
-# Mission: Agentes autônomos para soluções empresariais
+# Mission: SaaS B2B de agentes de IA para escritórios jurídicos
 
 ## Why
-Criar soluções com agentes autônomos e RAG que resolvam dores reais de empresas, escolhendo a arquitetura pelo problema e não pela moda ou pelo framework.
+Construir no futuro um SaaS B2B que permita a escritórios jurídicos criar agentes de IA, incluindo agentes de WhatsApp e agentes que pesquisem sites jurídicos e consultem APIs de legislação e jurisprudência.
 
 ## Success looks like
-- Olhar para uma dor de negócio e justificar o nível de autonomia necessário (regra, chamada, workflow ou agente)
-- Desenhar uma solução com RAG e dizer onde ela pode falhar
-- Reconhecer as arquiteturas consolidadas e escolher entre elas com argumentos de custo, risco e confiabilidade
-- Traduzir um mesmo desenho entre frameworks (LangGraph, OpenAI Agents SDK, Microsoft Agent Framework, CrewAI)
-- Construir e avaliar uma solução para um caso real
+- Escolher entre regra, chamada, workflow e agente para cada necessidade do escritório
+- Desenhar agentes que consultem fontes jurídicas identificáveis e apresentem evidências para revisão
+- Explicar limites de recuperação, atualização das fontes, permissões e isolamento entre escritórios
+- Avaliar resultados com casos reais antes de confiar em respostas ou ações automatizadas
 
 ## Constraints
 - Começar pelos fundamentos, de forma agnóstica a tecnologia
-- Exemplos com dores reais de empresas e tecnologias consolidadas
+- Usar o SaaS jurídico como exemplo principal e tecnologias consolidadas quando forem úteis
 - Aulas em português, com muitos recursos visuais, interação e analogias
 
 ## Out of scope
-- Nada foi excluído pelo usuário até agora
-
-## A confirmar com o usuário
-Inferido do pedido inicial, sem entrevista: os critérios de sucesso acima. Informado pelo usuário: atua como QA, em equipe de 2 pessoas com 3 produtos (2 desktop em Windows Forms e WPF, 1 web). O Promob é o que mais tem bugs. Faltam: experiência com programação e LLMs, e prazo.
+- Não tratar exemplos didáticos como orientação ou conclusão jurídica
+- Tecnologias e jurisdições específicas serão escolhidas conforme o assunto, sem presumir que uma API cubra todo o conteúdo jurídico
